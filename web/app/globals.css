@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #07090f;
+  --bg-2: #0b1020;
+  --surface: #11182b;
+  --surface-2: #182038;
+  --border: #223052;
+  --text: #e8edf8;
+  --muted: #8b97b6;
+  --accent: #22d3ee;
+  --accent-ink: #06202a;
+  --accent-2: #8b5cf6;
+  --like: #fb7185;
+  --ok: #34d399;
+  --ring: rgba(34, 211, 238, 0.45);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f4f6fb;
+  --bg-2: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef2fa;
+  --border: #dbe2f0;
+  --text: #0f172a;
+  --muted: #5b6784;
+  --accent: #0891b2;
+  --accent-ink: #ffffff;
+  --accent-2: #7c3aed;
+  --like: #e11d48;
+  --ok: #059669;
+  --ring: rgba(8, 145, 178, 0.35);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-2: var(--accent-2);
+  --color-like: var(--like);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { border-color: var(--border); }
+
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 999px; padding: .55rem 1.1rem; font-weight: 600; font-size: .9rem;
+  transition: transform .12s ease, background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  cursor: pointer; white-space: nowrap;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { box-shadow: 0 0 0 4px var(--ring); }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-soft { background: var(--surface-2); color: var(--text); }
+.btn-soft:hover { border-color: var(--accent); }
+
+.input {
+  width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  border-radius: 12px; padding: .7rem .9rem; font-size: .95rem;
+}
+.input::placeholder { color: var(--muted); }
+.input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--ring); }
+
+.nav-link {
+  display: flex; align-items: center; gap: .85rem; padding: .7rem .9rem; border-radius: 14px;
+  font-weight: 500; color: var(--muted); transition: background .15s ease, color .15s ease;
+}
+.nav-link:hover { background: var(--surface-2); color: var(--text); }
+.nav-link[aria-current="page"] { background: var(--surface-2); color: var(--text); font-weight: 600; }
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.hashtag { color: var(--accent); font-weight: 500; }
+
+.glow-orb {
+  position: absolute; border-radius: 999px; filter: blur(80px); opacity: .55; pointer-events: none;
+}
+
+@keyframes pop { 0% { transform: scale(1);} 40% { transform: scale(1.35);} 100% { transform: scale(1);} }
+.pop { animation: pop .35s ease; }
+
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--border) 50%, var(--surface-2) 100%);
+  background-size: 800px 100%; animation: shimmer 1.4s linear infinite; border-radius: 10px;
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
